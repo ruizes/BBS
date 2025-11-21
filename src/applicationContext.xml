@@ -41,6 +41,14 @@
 	<bean id="postBiz" class="com.bbs.serviceImpl.PostBizImpl">
 		<property name="postDao" ref="postDao"></property>
 	</bean>
+	
+	<!-- 帖子版本管理模块 -->
+	<bean name="postVersionDao" class="com.bbs.daoImpl.PostVersionDaoImpl">
+	</bean>
+	<bean id="postVersionBiz" class="com.bbs.serviceImpl.PostVersionBizImpl">
+		<property name="postVersionDao" ref="postVersionDao"></property>
+		<property name="postDao" ref="postDao"></property>
+	</bean>
 	<bean id="postAction" class="com.bbs.action.PostAction">
 		<property name="postBiz" ref="postBiz"></property>
 		<property name="bestPostBiz" ref="bestPostBiz"></property>
@@ -52,6 +60,7 @@
 	<bean id="publishAction" class="com.bbs.action.PublishPostAction">
 		<property name="postBiz" ref="postBiz"></property>
 		<property name="blackListBiz" ref="blackListBiz"></property>
+		<property name="postVersionBiz" ref="postVersionBiz"></property>
 	</bean>
 	
 	

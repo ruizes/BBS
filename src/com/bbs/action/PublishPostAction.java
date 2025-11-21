@@ -1,13 +1,16 @@
 package com.bbs.action;
 
 import java.sql.Timestamp;
+import java.util.List;
 
 import com.bbs.model.MainForum;
 import com.bbs.model.Post;
+import com.bbs.model.PostVersion;
 import com.bbs.model.SubForum;
 import com.bbs.model.User;
 import com.bbs.service.BlackListBiz;
 import com.bbs.service.PostBiz;
+import com.bbs.service.PostVersionBiz;
 
 public class PublishPostAction extends BaseAction{
 	private String title;
@@ -17,6 +20,7 @@ public class PublishPostAction extends BaseAction{
 	private int postId;
 	
 	private PostBiz postBiz;
+	private PostVersionBiz postVersionBiz;
 	
 	private BlackListBiz blackListBiz;
 	
@@ -35,6 +39,10 @@ public class PublishPostAction extends BaseAction{
 
 	public void setPostBiz(PostBiz postBiz) {
 		this.postBiz = postBiz;
+	}
+
+	public void setPostVersionBiz(PostVersionBiz postVersionBiz) {
+		this.postVersionBiz = postVersionBiz;
 	}
 
 	public void setTitle(String title) {
@@ -91,6 +99,52 @@ public class PublishPostAction extends BaseAction{
 			getRequest().put("page", 1);
 		}
 		return SUCCESS;
+	}
+	
+	/**
+	 * 保存草稿
+	 * @return
+	 */
+	public String saveDraft(){
+		if (postId>0){
+			postVersionBiz.saveDraft(postId, title, content);
+			return SUCCESS;
+		}
+		return ERROR;
+	}
+	
+	/**
+	 * 获取帖子版本列表
+	 * @return
+	 */
+	public String getPostVersions(){
+		if (postId>0){
+			List<PostVersion> versions = postVersionBiz.getVersionsByPostId(postId);
+			getRequest().put("versions", versions);
+			return SUCCESS;
+		}
+		return ERROR;
+	}
+	
+	/**
+	 * 恢复到指定版本
+	 * @return
+	 */
+	public String restoreVersion(){
+		int versionId = Integer.parseInt(getRequest().getParameter("versionId"));
+		if (versionId>0){
+			PostVersion version = postVersionBiz.getVersionById(versionId);
+			if (version != null){
+				postId = version.getPost().getId();
+				title = version.getTitle();
+				content = version.getCardContent();
+				getRequest().put("postId", postId);
+				getRequest().put("title", title);
+				getRequest().put("content", content);
+				return SUCCESS;
+			}
+		}
+		return ERROR;
 	}
 	
 	

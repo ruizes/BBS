@@ -28,6 +28,7 @@
 		<mapping resource="com/bbs/model/Notice.hbm.xml" />
 		<mapping resource="com/bbs/model/BlackList.hbm.xml" />
 		<mapping resource="com/bbs/model/BestPost.hbm.xml" />
+		<mapping resource="com/bbs/model/PostVersion.hbm.xml" />
 
 	</session-factory>
 

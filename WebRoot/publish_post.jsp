@@ -19,6 +19,7 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 <title>Insert title here</title>
     <script type="text/javascript" src="component/ckeditor/ckeditor.js"></script>
     <script type="text/javascript" src="js/publish-post.js"></script>
+    <script type="text/javascript" src="js/auto-save.js"></script>
     <script type="text/javascript">
         //下拉框
 /*
@@ -232,6 +233,10 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
             <th></th>
             <td>
                	<input type="submit" value="提交"/>
+                <%   if (post!=null){%>
+               	<input type="button" value="保存草稿" onclick="saveDraft()"/>
+               	<a href="<%=path%>/postversions.action?postId=<%=post.getId()%>">版本管理</a>
+                <%}%>
             </td>
         </tr>
         </form>
@@ -240,16 +245,52 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
      
         <script type="text/javascript">
         CKEDITOR.replace('ckeditor', { allowedContent: true });
-     
+        
+        // 保存草稿函数
+        function saveDraft() {
+            // 获取编辑器内容
+            var content = CKEDITOR.instances.ckeditor.getData();
+            // 获取标题
+            var title = document.getElementById('textfile').value;
+            // 获取帖子ID
+            var postId = <%=post != null ? post.getId() : 0%>;
+            
+            // 创建表单并提交
+            var form = document.createElement('form');
+            form.method = 'post';
+            form.action = '<%=path%>/savedraft.action';
+            
+            var titleInput = document.createElement('input');
+            titleInput.type = 'hidden';
+            titleInput.name = 'title';
+            titleInput.value = title;
+            form.appendChild(titleInput);
+            
+            var contentInput = document.createElement('input');
+            contentInput.type = 'hidden';
+            contentInput.name = 'content';
+            contentInput.value = content;
+            form.appendChild(contentInput);
+            
+            var postIdInput = document.createElement('input');
+            postIdInput.type = 'hidden';
+            postIdInput.name = 'postId';
+            postIdInput.value = postId;
+            form.appendChild(postIdInput);
+            
+            document.body.appendChild(form);
+            form.submit();
+        }
     </script>
      
 
 
 </body>
 	<script type="text/javascript" src="js/jquery.validate.min.js"></script>
+	<script type="text/javascript" src="js/auto-save.js"></script>
   <script type="text/javascript">
-	  	$(function(){
-	  	 	$("#signupForm").validate();
-	  	});
+	   	$(function(){
+	  	  	$("#signupForm").validate();
+	   	});
   </script>
 </html>

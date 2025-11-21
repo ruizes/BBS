@@ -73,6 +73,27 @@
 		<result name="error">/pages/error.jsp</result>
 	</action>
 	
+	<!-- 保存草稿 -->
+	<action name="savedraft" class="com.bbs.action.PublishPostAction" method="saveDraft">
+		<result name="success">/pages/mypost.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
+	<!-- 获取帖子版本列表 -->
+	<action name="postversions" class="com.bbs.action.PublishPostAction" method="getPostVersions">
+		<result name="success">/pages/version_list.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
+	<!-- 恢复到指定版本 -->
+	<action name="restoreversion" class="com.bbs.action.PublishPostAction" method="restoreVersion">
+		<result name="success">/publish_post.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
 	
 	<action name="reply" class="com.bbs.action.ReplyAction">
 		<result name="success">/pages/post.jsp</result>
