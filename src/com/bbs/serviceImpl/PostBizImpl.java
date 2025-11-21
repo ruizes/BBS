@@ -9,8 +9,10 @@ import com.bbs.dao.PostDao;
 import com.bbs.model.Followcard;
 import com.bbs.model.MainForum;
 import com.bbs.model.Post;
+import com.bbs.model.PostVersion;
 import com.bbs.model.SubForum;
 import com.bbs.service.PostBiz;
+import com.bbs.service.PostVersionBiz;
 
 
 /**
@@ -21,6 +23,7 @@ import com.bbs.service.PostBiz;
  */
 public class PostBizImpl implements PostBiz {
 	private PostDao postDao;
+	private PostVersionBiz postVersionBiz;
 	
 
 
@@ -31,6 +34,10 @@ public class PostBizImpl implements PostBiz {
 	@Override
 	public void setPostDao(PostDao postDao) {
 		this.postDao = postDao;
+	}
+
+	public void setPostVersionBiz(PostVersionBiz postVersionBiz) {
+		this.postVersionBiz = postVersionBiz;
 	}
 	
 	/* (non-Javadoc)
@@ -105,6 +112,24 @@ public class PostBizImpl implements PostBiz {
 			int mainForum, int subForum) {
 		
 		Post post = postDao.getPostById(postId);
+		
+		// 保存旧版本到版本历史
+		PostVersion oldVersion = new PostVersion();
+		oldVersion.setPost(post);
+		oldVersion.setTitle(post.getTitle());
+		oldVersion.setCardContent(post.getCardContent());
+		oldVersion.setSaveDate(post.getSendDate());
+		
+		// 获取当前最大版本号
+		List<PostVersion> versions = postVersionBiz.getVersionsByPostId(postId);
+		int maxVersion = 0;
+		if (versions != null && versions.size() > 0) {
+			maxVersion = versions.get(0).getVersionNum();
+		}
+		oldVersion.setVersionNum(maxVersion + 1);
+		postVersionBiz.saveVersion(oldVersion);
+		
+		// 更新帖子内容
 		post.setTitle(title);
 		post.setCardContent(content);
 		post.setSendDate(new Timestamp(System.currentTimeMillis()));
