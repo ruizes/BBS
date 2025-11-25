@@ -129,6 +129,18 @@
 		<property name="adminBiz" ref="adminBiz"></property>
 	</bean>
 	
+	<!-- 帖子版本管理模块 -->
+	<bean name="postVersionDao" class="com.bbs.daoImpl.PostVersionDaoImpl">
+	</bean>
+	<bean id="postVersionBiz" class="com.bbs.serviceImpl.PostVersionBizImpl">
+		<property name="postVersionDao" ref="postVersionDao"></property>
+		<property name="postDao" ref="postDao"></property>
+		<property name="userDao" ref="userDao"></property>
+	</bean>
+	<bean id="saveDraftAction" class="com.bbs.action.SaveDraftAction">
+		<property name="postVersionBiz" ref="postVersionBiz"></property>
+	</bean>
+	
 	
 	
 	

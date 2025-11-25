@@ -23,6 +23,7 @@ public class Post implements java.io.Serializable {
 	private Integer viewNum;
 	private Set bestPosts = new HashSet(0);
 	private Set followcards = new HashSet(0);
+	private Set postVersions = new HashSet(0);
 
 	// Constructors
 
@@ -43,7 +44,7 @@ public class Post implements java.io.Serializable {
 	/** full constructor */
 	public Post(User user, SubForum subForum, String title, String cardContent,
 			Timestamp sendDate, Integer postType, Integer replyNum,
-			Integer viewNum, Set bestPosts, Set followcards) {
+			Integer viewNum, Set bestPosts, Set followcards, Set postVersions) {
 		this.user = user;
 		this.subForum = subForum;
 		this.title = title;
@@ -54,6 +55,7 @@ public class Post implements java.io.Serializable {
 		this.viewNum = viewNum;
 		this.bestPosts = bestPosts;
 		this.followcards = followcards;
+		this.postVersions = postVersions;
 	}
 
 	// Property accessors
@@ -128,6 +130,14 @@ public class Post implements java.io.Serializable {
 
 	public void setViewNum(Integer viewNum) {
 		this.viewNum = viewNum;
+	}
+
+	public Set getPostVersions() {
+		return this.postVersions;
+	}
+
+	public void setPostVersions(Set postVersions) {
+		this.postVersions = postVersions;
 	}
 
 	public Set getBestPosts() {
