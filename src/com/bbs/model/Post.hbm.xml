@@ -46,5 +46,11 @@
             </key>
             <one-to-many class="com.bbs.model.Followcard" />
         </set>
+        <set name="postVersions" inverse="true">
+            <key>
+                <column name="post_id" not-null="true" />
+            </key>
+            <one-to-many class="com.bbs.model.PostVersion" />
+        </set>
     </class>
 </hibernate-mapping>

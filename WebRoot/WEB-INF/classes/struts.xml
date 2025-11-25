@@ -73,6 +73,12 @@
 		<result name="error">/pages/error.jsp</result>
 	</action>
 	
+	<action name="saveDraft" class="com.bbs.action.SaveDraftAction">
+		<result name="success">/publish_post.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
 	
 	<action name="reply" class="com.bbs.action.ReplyAction">
 		<result name="success">/pages/post.jsp</result>

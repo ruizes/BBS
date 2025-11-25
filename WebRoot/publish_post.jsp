@@ -186,6 +186,12 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
             </td>
         </tr>
         <tr>
+            <th>保存草稿</th>
+            <td>
+                <button type="button" onclick="manualSaveDraft()">手动保存草稿</button>
+            </td>
+        </tr>
+        <tr>
             <th>选择版块</th>
             <td>
                 <div id="change" style="float:left">
