@@ -52,6 +52,8 @@
 	<bean id="publishAction" class="com.bbs.action.PublishPostAction">
 		<property name="postBiz" ref="postBiz"></property>
 		<property name="blackListBiz" ref="blackListBiz"></property>
+		<property name="draftPostBiz" ref="draftPostBiz"></property>
+		<property name="postVersionBiz" ref="postVersionBiz"></property>
 	</bean>
 	
 	
@@ -127,6 +129,19 @@
 	</bean>
 	<bean id="adminAction" class="com.bbs.action.AdminAction">
 		<property name="adminBiz" ref="adminBiz"></property>
+	</bean>
+	
+	<!-- 草稿帖子模块 -->
+	<bean name="draftPostDao" class="com.bbs.daoImpl.DraftPostDaoImpl"></bean>
+	<bean id="draftPostBiz" class="com.bbs.serviceImpl.DraftPostBizImpl">
+		<property name="draftPostDao" ref="draftPostDao"></property>
+	</bean>
+	
+	<!-- 帖子版本模块 -->
+	<bean name="postVersionDao" class="com.bbs.daoImpl.PostVersionDaoImpl"></bean>
+	<bean id="postVersionBiz" class="com.bbs.serviceImpl.PostVersionBizImpl">
+		<property name="postVersionDao" ref="postVersionDao"></property>
+		<property name="postDao" ref="postDao"></property>
 	</bean>
 	
 	
