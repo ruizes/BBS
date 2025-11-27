@@ -73,6 +73,57 @@
 		<result name="error">/pages/error.jsp</result>
 	</action>
 	
+	<!-- 草稿帖子相关Action -->
+	<action name="saveDraft" class="com.bbs.action.PublishPostAction" method="saveDraft">
+		<result name="success">/pages/save_draft_success.jsp</result>
+		<result name="login">/login.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
+	<action name="getDraftList" class="com.bbs.action.PublishPostAction" method="getDraftList">
+		<result name="draftList">/pages/draft_list.jsp</result>
+		<result name="login">/login.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
+	<action name="deleteDraft" class="com.bbs.action.PublishPostAction" method="deleteDraft">
+		<result name="success">/pages/delete_draft_success.jsp</result>
+		<result name="login">/login.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
+	<!-- 帖子版本相关Action -->
+	<action name="getVersionList" class="com.bbs.action.PublishPostAction" method="getVersionList">
+		<result name="versionList">/pages/version_list.jsp</result>
+		<result name="login">/login.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
+	<action name="restoreVersion" class="com.bbs.action.PublishPostAction" method="restoreVersion">
+		<result name="success">/pages/post.jsp</result>
+		<result name="login">/login.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
+	<action name="editVersion" class="com.bbs.action.PublishPostAction" method="editVersion">
+		<result name="editVersion">/publish_post.jsp</result>
+		<result name="login">/login.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
+	<action name="saveEditedVersion" class="com.bbs.action.PublishPostAction" method="saveEditedVersion">
+		<result name="success">/pages/post.jsp</result>
+		<result name="login">/login.jsp</result>
+		<result name="error">/pages/error.jsp</result>
+		<interceptor-ref name="loginPermissionStack"></interceptor-ref>
+	</action>
+	
 	
 	<action name="reply" class="com.bbs.action.ReplyAction">
 		<result name="success">/pages/post.jsp</result>

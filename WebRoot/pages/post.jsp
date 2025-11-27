@@ -90,6 +90,7 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
                     <%String username = (String)session.getAttribute("username");
                     if ((username != null && post.getUser().getUsername().equals(username))||(String)session.getAttribute("adminname")!=null){%>
 					<a style="float:right;margin-right: 20px;" href="<%=path%>/editpost.action?postId=<%=post.getId()%>">编辑</a>
+					<a style="float:right;margin-right: 20px;" href="<%=path%>/getVersionList.action?postId=<%=post.getId()%>&page=1">版本历史</a>
 					<%}%>
                 </div>
                 <strong style=" float:right;margin-right:10px;margin-top: 10px">

@@ -135,7 +135,7 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
                 width: 100%;
                 height: 30px;
                 opacity: 0;
-                filter: alpha(opacity: 0;);
+                filter: alpha(opacity=0);
                 font: 14px/20px "Microsoft YaHei";
                 color: #000;
             }
@@ -156,17 +156,22 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
  <jsp:include page="/pages/header.jsp"/>
  <table class="tb" cellspacing="0" cellpadding="3">
   <%Post post = 	(Post)request.getAttribute("post"); %>
-  <%if (post== null) {%>
+  <%PostVersion version = 	(PostVersion)request.getAttribute("version"); %>
+  <%if (post== null && version == null) {%>
   <form method="post" action="<%=path%>/publish.action">
-  <%}else{ %>
+  <%}else if (post != null) {%>
    <form method="post" action="<%=path%>/updatepost.action?postId=<%=post.getId()%>">
+  <%}else{ %>
+   <form method="post" action="<%=path%>/saveEditedVersion.action?versionId=<%=version.getId()%>">
   <%} %>
               <tr>
             <th>文章标题</th>
             <td>
-           
+            
             <%   if (post!=null){ %>
                 <input required type="text" id="textfile" name="title" value="<%=post.getTitle()%>" />
+                <%}else if (version != null) {%>
+                 <input required type="text" id="textfile" name="title" value="<%=version.getTitle()%>" />
                 <%}else{ %>
                  <input required type="text" id="textfile" name="title" />
                 <%} %>
@@ -179,7 +184,9 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
             <td>
                <%   if (post!=null){ %>
                 <textarea type="text" class="" name="content" id="ckeditor" ><%=post.getCardContent()%></textarea>
-                 <%}else{ %>
+                 <%}else if (version != null) {%>
+                  <textarea type="text" class="" name="content" id="ckeditor" ><%=version.getCardContent()%></textarea>
+                   <%}else{ %>
                   <textarea type="text" class="" name="content" id="ckeditor"></textarea>
                    <%} %>
                 <span style="float: right;">你还可以输入30000个字符</span>
@@ -229,9 +236,9 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
             </td>
         </tr>
         <tr>
-            <th></th>
-            <td>
-               	<input type="submit" value="提交"/>
+            <td colspan="2" align="center">
+                <input type="submit" value="发表帖子" style="width: 100px; height: 30px; background-color: #4CAF50; color: white; border: none; cursor: pointer;">
+                <input type="button" id="saveDraftBtn" value="保存草稿" style="width: 100px; height: 30px; background-color: #f44336; color: white; border: none; cursor: pointer; margin-left: 10px;">
             </td>
         </tr>
         </form>
